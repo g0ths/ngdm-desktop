@@ -1,0 +1,116 @@
+{
+  "formatVersion": 2,
+  "repository": "https://github.com/bloc97/Anime4K",
+  "commit": "7684e9586f8dcc738af08a1cdceb024cc184f426",
+  "license": "MIT AND Unlicense",
+  "sources": {
+    "Anime4K_Clamp_Highlights.glsl": {
+      "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Restore/Anime4K_Clamp_Highlights.glsl",
+      "bytes": 2795,
+      "sha256": "a2a9bf7fbc1d75d09660ca2e701e4d7fb0cf5457b94da47e1825032fa2b3671a",
+      "license": "MIT"
+    },
+    "Anime4K_Restore_CNN_M.glsl": {
+      "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Restore/Anime4K_Restore_CNN_M.glsl",
+      "bytes": 35916,
+      "sha256": "67ea3ed26539e8de3b7d307688535d2ff17e8d147e11dda0247da7770dbecf41",
+      "license": "MIT"
+    },
+    "Anime4K_Upscale_CNN_x2_M.glsl": {
+      "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Upscale/Anime4K_Upscale_CNN_x2_M.glsl",
+      "bytes": 37685,
+      "sha256": "716e02098a68f0d648761f2b96b4dd139e1cb09b174bb369fca3aa34328fff7e",
+      "license": "MIT"
+    },
+    "Anime4K_Restore_CNN_L.glsl": {
+      "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Restore/Anime4K_Restore_CNN_L.glsl",
+      "bytes": 69921,
+      "sha256": "d6efe215e6ee8af1ec560478a91afc1df83fac4ba43b2c806ee61ca2267ed674",
+      "license": "MIT"
+    },
+    "Anime4K_Upscale_CNN_x2_L.glsl": {
+      "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Upscale/Anime4K_Upscale_CNN_x2_L.glsl",
+      "bytes": 73443,
+      "sha256": "db1fedf7be82f6fd9034e6bf39b64daf2b7576988bb584ec38f24f5236b1cd97",
+      "license": "MIT"
+    },
+    "Anime4K_Restore_CNN_VL.glsl": {
+      "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Restore/Anime4K_Restore_CNN_VL.glsl",
+      "bytes": 144075,
+      "sha256": "35036722733305cd4d4e57660b883bbe2569ba2914033c254327107d7b77e35e",
+      "license": "MIT"
+    },
+    "Anime4K_Upscale_CNN_x2_VL.glsl": {
+      "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Upscale/Anime4K_Upscale_CNN_x2_VL.glsl",
+      "bytes": 146743,
+      "sha256": "5638fe31c37c151a3443fea3451a3ef91af073f4dbb9615f6c0d1e29db11493d",
+      "license": "MIT"
+    },
+    "Anime4K_AutoDownscalePre_x2.glsl": {
+      "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Upscale/Anime4K_AutoDownscalePre_x2.glsl",
+      "bytes": 1560,
+      "sha256": "8c58291740146bd766a4d73f132775a797fe80f7d07919b5d767e27a5dc85656",
+      "license": "Unlicense"
+    },
+    "Anime4K_AutoDownscalePre_x4.glsl": {
+      "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Upscale/Anime4K_AutoDownscalePre_x4.glsl",
+      "bytes": 1568,
+      "sha256": "5af62d8cd844916dc1126613e13bad3beab195787f93a71200b47c6ec78f2e41",
+      "license": "Unlicense"
+    }
+  },
+  "profiles": {
+    "performance": {
+      "file": "oxfun-performance.glsl",
+      "modelSize": "M",
+      "license": "MIT",
+      "sources": [
+        "Anime4K_Clamp_Highlights.glsl",
+        "Anime4K_Restore_CNN_M.glsl",
+        "Anime4K_Upscale_CNN_x2_M.glsl"
+      ],
+      "transforms": [],
+      "bytes": 76881,
+      "sha256": "239465bb9d6b603b8417521cd1f3a07c1f6ce97e4cd4cc6c476a9bb918759b28"
+    },
+    "quality": {
+      "file": "oxfun-quality.glsl",
+      "modelSize": "L",
+      "license": "MIT",
+      "sources": [
+        "Anime4K_Clamp_Highlights.glsl",
+        "Anime4K_Restore_CNN_L.glsl",
+        "Anime4K_Upscale_CNN_x2_L.glsl"
+      ],
+      "transforms": [],
+      "bytes": 146640,
+      "sha256": "b284476d71da148283c8243fdfefcf802453b42625ad2fb17887d0fdab6850d3"
+    },
+    "nvidia": {
+      "file": "oxfun-nvidia.glsl",
+      "modelSize": "VL+M",
+      "license": "MIT AND Unlicense",
+      "sources": [
+        "Anime4K_Clamp_Highlights.glsl",
+        "Anime4K_Restore_CNN_VL.glsl",
+        "Anime4K_Upscale_CNN_x2_VL.glsl",
+        "Anime4K_Restore_CNN_M.glsl",
+        "Anime4K_AutoDownscalePre_x2.glsl",
+        "Anime4K_AutoDownscalePre_x4.glsl",
+        "Anime4K_Upscale_CNN_x2_M.glsl"
+      ],
+      "transforms": [
+        {
+          "source": "Anime4K_Restore_CNN_M.glsl",
+          "type": "conditional-secondary-restore",
+          "expression": "OUTPUT.w NATIVE.w 2 * < ! OUTPUT.h NATIVE.h 2 * < ! *",
+          "passes": 8,
+          "generatedBytes": 36532,
+          "generatedSha256": "b924bd3b6f7f11cdeb5e819b85b2f97ce7643b16f0cfca7dbac66305f6bd16f3"
+        }
+      ],
+      "bytes": 371800,
+      "sha256": "22871f86645c6a38f342de3a80ccf870b6eae837b8eb73409cbd8bae8a335322"
+    }
+  }
+}

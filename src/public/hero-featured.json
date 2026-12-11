@@ -1,0 +1,10 @@
+{
+  "_readme": "将每部主打番剧的背景图、前景人物抠图PNG、标题艺术字PNG放到 src/public/hero/ 下，并在 items 数组里按番名关键词匹配即可自动启用三层切场视差。",
+  "_example": {
+    "match": "葬送的芙莉莲",
+    "pic_bg": "./hero/frieren-bg.jpg",
+    "pic_fg": "./hero/frieren-fg.png",
+    "pic_logo": "./hero/frieren-logo.png"
+  },
+  "items": []
+}

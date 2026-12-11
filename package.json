@@ -1,0 +1,88 @@
+{
+  "name": "ngdm-desktop",
+  "version": "1.7.3",
+  "description": "南瓜动漫桌面版 · Vue3 + Electron + libmpv + Anime4K + RIFE",
+  "main": "electron/main.cjs",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "setup": "node scripts/setup-vendor.mjs",
+    "dev:web": "vite",
+    "dev": "concurrently -k -n vite,electron -c cyan,magenta \"vite\" \"wait-on tcp:5174 && cross-env NGDM_DEV_URL=http://127.0.0.1:5174 electron .\"",
+    "dev:plain": "electron .",
+    "build:web": "vite build",
+    "build": "npm run build:web && electron-builder --win --x64",
+    "test": "node test/worker-sim.cjs",
+    "doctor": "node scripts/doctor.mjs",
+    "upgrade:libmpv": "node scripts/upgrade-libmpv.mjs",
+    "snapshot:hero": "node scripts/snapshot-oxfun-hero.mjs"
+  },
+  "dependencies": {
+    "hls.js": "^1.7.5",
+    "koffi": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^45.7.0",
+    "electron-builder": "^25.1.8",
+    "vite": "^6.4.6",
+    "vue": "^3.5.47",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "app.ngdm.desktop",
+    "productName": "南瓜动漫",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "site/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/libmpv",
+        "to": "vendor/libmpv"
+      },
+      {
+        "from": "vendor/shaders",
+        "to": "vendor/shaders"
+      },
+      {
+        "from": "vendor/frame-interpolation",
+        "to": "vendor/frame-interpolation"
+      },
+      {
+        "from": "vendor/php",
+        "to": "vendor/php",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "vendor/torrserver",
+        "to": "vendor/torrserver"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "NGDM-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    }
+  }
+}

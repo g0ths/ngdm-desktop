@@ -1,0 +1,403 @@
+/* ==========================================================================
+ * 南瓜动漫 · 原风极简增强样式 (v1.3.8)
+ * - 100% 保持原站浅色视觉风格 (#f8f9fc / #ffffff / #252738 / #ef4470)
+ * - 隐藏顶部冗余分类筛选栏，仅保留「Logo + 频道导航 + 右上角搜索」极简单行
+ * - 视频播放页不显示搜索框；全端隐藏底部 Dock 重复搜索按钮
+ * ========================================================================== */
+
+/* --- 隐藏顶部筛选栏，只保留频道导航与右上角搜索 --- */
+header.topbar .filterwrap {
+  display: none !important;
+}
+
+/* --- 顶部导航栏右上角搜索框（原站配色融合，仅限首页/榜单 header.topbar） --- */
+header.topbar .ngdm-top-search {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ngdm-top-search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 224px;
+  height: 36px;
+  padding: 0 5px 0 12px;
+  background: var(--surface-2, #f0f1f6);
+  border: 1px solid var(--line, #e6e8f0);
+  border-radius: 999px;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.18s ease,
+              border-color 0.18s ease,
+              box-shadow 0.2s ease;
+}
+
+.ngdm-top-search-form:hover {
+  background: var(--surface, #ffffff);
+  border-color: var(--line-2, #dcdfe9);
+}
+
+.ngdm-top-search-form:focus-within,
+.ngdm-top-search-form.has-val {
+  width: 286px;
+  background: var(--surface, #ffffff);
+  border-color: var(--accent, #ef4470);
+  box-shadow: 0 0 0 3px rgba(239, 68, 112, 0.12), 0 4px 14px rgba(37, 39, 56, 0.06);
+}
+
+.ngdm-top-search-ico {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--txt-3, #9aa0b4);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: color 0.18s ease;
+}
+
+.ngdm-top-search-form:focus-within .ngdm-top-search-ico,
+.ngdm-top-search-form.has-val .ngdm-top-search-ico {
+  color: var(--accent, #ef4470);
+}
+
+.ngdm-top-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px 0 8px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--txt, #252738);
+  font-size: 13px;
+  font-family: inherit;
+  line-height: 1;
+}
+
+.ngdm-top-search-input::placeholder {
+  color: var(--txt-3, #9aa0b4);
+}
+
+.ngdm-top-search-input::-webkit-search-cancel-button,
+.ngdm-top-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ngdm-top-search-kbd {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  margin-right: 4px;
+  border-radius: 6px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line-2, #dcdfe9);
+  color: var(--txt-3, #9aa0b4);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  line-height: 1;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.ngdm-top-search-form:focus-within .ngdm-top-search-kbd,
+.ngdm-top-search-form.has-val .ngdm-top-search-kbd {
+  display: none;
+}
+
+.ngdm-top-search-clear {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-3, #e6e8f0);
+  color: var(--txt-2, #6b6f83);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ngdm-top-search-clear:hover {
+  background: var(--line-2, #dcdfe9);
+  color: var(--txt, #252738);
+}
+
+.ngdm-top-search-form.has-val .ngdm-top-search-clear {
+  display: inline-flex;
+}
+
+.ngdm-top-search-go {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent, #ef4470);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.ngdm-top-search-go:hover {
+  background: var(--accent-hover, #e13a64);
+}
+
+.ngdm-top-search-go:active {
+  transform: scale(0.96);
+}
+
+.ngdm-top-search-form.has-val .ngdm-top-search-go {
+  display: inline-flex;
+}
+
+/* 移动端紧凑搜索图标按钮 */
+.ngdm-top-search-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--surface-2, #f0f1f6);
+  border: 1px solid var(--line, #e6e8f0);
+  color: var(--txt-2, #6b6f83);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.ngdm-top-search-btn:hover,
+.ngdm-top-search-btn:active {
+  background: var(--accent-weak, #fce8ee);
+  border-color: rgba(239, 68, 112, 0.28);
+  color: var(--accent, #ef4470);
+}
+
+.ngdm-top-search-btn:active {
+  transform: scale(0.94);
+}
+
+.ngdm-top-search-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- 桌面端 & 移动端统一隐藏底部 Dock 重复搜索按钮 --- */
+.dock .dock-item.ngdm-dock-search-hidden {
+  display: none !important;
+}
+
+/* --- 底部 Dock 导航栏层级与防遮挡保障 --- */
+.dock {
+  z-index: 60 !important;
+  bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+.ngdm-footer {
+  pointer-events: none;
+}
+
+.ngdm-footer a {
+  pointer-events: auto;
+}
+
+/* --- 平板与窄桌面 (<= 960px) --- */
+@media (max-width: 960px) {
+  .ngdm-top-search-form {
+    width: 184px;
+  }
+  .ngdm-top-search-form:focus-within,
+  .ngdm-top-search-form.has-val {
+    width: 228px;
+  }
+}
+
+/* --- 手机端 (<= 768px)：干净单行「Logo + 频道滑动条 + 右上角搜索」 --- */
+@media (max-width: 768px) {
+  header.topbar {
+    padding: 8px 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid var(--line, #e6e8f0);
+  }
+
+  header.topbar > .brand {
+    margin-right: 0;
+  }
+
+  header.topbar > .brand .brand-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  header.topbar > .seg {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 3px;
+    gap: 2px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 16px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 16px), transparent 100%);
+  }
+
+  header.topbar > .seg .seg-item {
+    height: 28px;
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+
+  header.topbar > .ngdm-top-search {
+    margin-left: 0;
+  }
+
+  .ngdm-top-search-form {
+    display: none;
+  }
+
+  .ngdm-top-search-btn {
+    display: inline-flex;
+  }
+
+  .dock {
+    padding: 5px 6px;
+    gap: 4px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .dock-item {
+    height: 38px;
+    padding: 0 15px;
+  }
+
+  .dock-item svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  header.topbar > .seg .seg-item {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .dock-item {
+    padding: 0 14px;
+  }
+}
+
+/* --- 消除播放器在高分屏/浏览器缩放下右侧与底部的 1px 亚像素黑边 --- */
+.gp-player > iframe.ngdm-yzm-frame {
+  left: -1px !important;
+  top: -1px !important;
+  width: calc(100% + 2px) !important;
+  height: calc(100% + 2px) !important;
+  border: 0 !important;
+  display: block !important;
+}
+
+/* --- 播放页关联番剧移至播放器下方宽栏（桌面 6 列 / 平板 4 列 / 手机 3 列） --- */
+.gp-rel-section {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 18px 20px 20px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e6e8f0);
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.gp-rel-section .gp-block-title {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--txt, #252738);
+}
+
+.gp-rel-section .gp-relgrid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px 12px;
+}
+
+.gp-rel-section .gp-relname {
+  font-size: 12.5px;
+}
+
+body.fs-lock .gp-rel-section {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  .gp-layout > .gp-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .gp-layout > .gp-side {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (max-width: 1100px) {
+  .gp-rel-section {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .gp-rel-section .gp-relgrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+}
+
+@media (max-width: 720px) {
+  .gp-rel-section {
+    padding: 12px 14px 16px;
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--line, #e6e8f0);
+    border-radius: 0;
+  }
+  .gp-rel-section .gp-block-title {
+    font-size: 12.5px;
+    color: var(--txt-2, #6b6f83);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .gp-rel-section .gp-relgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+  .gp-rel-section .gp-relname {
+    font-size: 11px;
+  }
+}

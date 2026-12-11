@@ -1,0 +1,6 @@
+{
+  "_readme": "运行 npm run snapshot:hero 后会自动握手 OXFUN 并把官方原版三层轮播图下载到 src/public/hero-oxfun/，再执行 npx vite build 即可永久离线固化进项目。",
+  "updatedAt": "",
+  "source": "oxfun-snapshot",
+  "items": []
+}

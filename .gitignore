@@ -1,0 +1,45 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+dist/
+release/
+out/
+*.tsbuildinfo
+
+# vendor 二进制（体积大，单独分发）
+vendor/libmpv/
+vendor/frame-interpolation/
+vendor/php/
+vendor/bridge/
+vendor/torrserver/*.exe
+
+# 缓存与临时
+.tmp/
+.tmp-*/
+.venv-rembg/
+.u2net/
+*.log
+*.bak
+*.bak.*
+site/api/.list-cache/
+site/api/.play-cache/
+site/api/.dmghg-bk/
+tmdb-cache.json
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~
+
+# 测试临时
+test/_*.cjs
+test/_*.mjs
+test/_*.py

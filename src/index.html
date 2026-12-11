@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>南瓜动漫 · 桌面版</title>
+<link rel="stylesheet" href="./style.css" />
+<script>
+try {
+  var _s = JSON.parse(localStorage.getItem('ngdm_desk_settings_v2') || '{}');
+  if (_s.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+} catch (e) {}
+</script>
+</head>
+<body>
+<div id="boot-splash">
+  <div class="boot-brand" aria-label="NGDM"><svg class="ngdm-wordmark-svg" viewBox="0 0 228 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NGDM"><g fill="currentColor" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill"><path transform="rotate(-4 28 32)" d="M12 52 V12 H23 L34 33 V12 H44 V52 H33 L22 31 V52 Z"/><path transform="rotate(3.5 81 32)" d="M97 22 C94 14 87 11 79 11 C67 11 60 19 60 32 C60 45 67 53 79 53 C87 53 94 50 98 46 V30 H80 V39 H87 V41 C85 42.5 82.5 43.2 79.5 43.2 C74 43.2 71.5 39 71.5 32 C71.5 25 74 20.8 79.5 20.8 C83 20.8 85.5 22 87 24.5 Z"/><path transform="rotate(-3 133 32)" fill-rule="evenodd" d="M114 12 H132 C145 12 152 19.5 152 32 C152 44.5 145 52 132 52 H114 Z M125.5 22.5 V41.5 H131.5 C137 41.5 140 38 140 32 C140 26 137 22.5 131.5 22.5 Z"/><path transform="rotate(3 190 32)" d="M165 52 V12 H176 L190 32 L204 12 H215 V52 H204 V29 L190 48 L176 29 V52 Z"/></g></svg></div>
+</div>
+<div id="app"></div>
+<script type="module" src="./main.js"></script>
+<script>
+// 兜底：如果 3 秒后 #app 还是空的，说明 JS 没跑起来
+setTimeout(function () {
+  var el = document.getElementById('app');
+  if (el && el.children.length === 0) {
+    el.innerHTML =
+      '<div style="padding:40px;color:#ff6b6b;font:14px/1.8 Consolas,monospace">' +
+      '<h2 style="font-size:16px;margin-bottom:12px">前端未能渲染</h2>' +
+      '<p>打开开发者工具（Ctrl+Shift+I）查看 Console 报错。</p>' +
+      '<p style="color:#8a93a6;margin-top:8px">常见原因：Vue 组件模板编译失败、JS 加载 404。</p>' +
+      '</div>';
+  }
+}, 3000);
+
+window.addEventListener('error', function (e) {
+  var el = document.getElementById('app');
+  if (el) {
+    el.innerHTML =
+      '<div style="padding:40px;color:#ff6b6b;font:13px/1.8 Consolas,monospace">' +
+      '<h2 style="font-size:16px;margin-bottom:12px">运行时错误</h2>' +
+      '<pre style="white-space:pre-wrap;color:#e6e9ef">' +
+      String(e.message || e.error || '未知错误').replace(/</g, '&lt;') +
+      '\n\n' + String(e.filename || '') + ':' + String(e.lineno || '') +
+      '</pre></div>';
+  }
+});
+</script>
+</body>
+</html>

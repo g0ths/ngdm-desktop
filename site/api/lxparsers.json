@@ -1,0 +1,45 @@
+{
+  "_comment": "国漫解析配置。改这个文件就能调整平台能力和解析器池，不用碰 PHP。",
+  "_notice": "只影响国漫（片库源 src=pk）。日番/剧场版/真人番走 GiriGiri，不受这里影响。",
+  "_last_verified": "2026-12-04 实测：bilibili/qq/qiyi/mgtv 全部可解析，youku 不可用",
+
+  "_platforms_help": {
+    "status": "ok=能播 / slow=能播但慢 / none=不能播（不生成按钮，避免用户干等）",
+    "label": "按钮上显示的名字",
+    "note": "备注"
+  },
+  "platforms": {
+    "bilibili": { "status": "ok",   "label": "B站",   "note": "ZX-1080 出 mp4，1~3 秒" },
+    "qq":       { "status": "ok",   "label": "腾讯",   "note": "LX2-1080 出 HLS，1 秒" },
+    "qiyi":     { "status": "ok",   "label": "爱奇艺",  "note": "ZX-1080 出 HLS，3.7 秒" },
+    "mgtv":     { "status": "slow", "label": "芒果",   "note": "ZX-1080 出 HLS，8.5 秒" },
+    "youku":    { "status": "none", "label": "优酷",   "note": "所有接口空返回" },
+    "sohu":     { "status": "none", "label": "搜狐",   "note": "未实测" },
+    "letv":     { "status": "none", "label": "乐视",   "note": "未实测" },
+    "pptv":     { "status": "none", "label": "PPTV",  "note": "未实测" },
+    "1905":     { "status": "none", "label": "1905",  "note": "未实测" },
+    "ixigua":   { "status": "none", "label": "西瓜",   "note": "未实测" }
+  },
+
+  "_parsers_help": {
+    "flag": "服务哪些平台。空数组=通用；写了就命中该平台的优先",
+    "prefer": "按平台指定接口优先级（按实测速度排）",
+    "enable": "false 可临时停用"
+  },
+  "parsers": [
+    {
+      "name": "LX",
+      "kind": "lx",
+      "base": "https://jx.lxyy.club",
+      "flag": [],
+      "enable": true,
+      "prefer": {
+        "bilibili": ["ZX-1080", "LX2-1080", "LX1-1080", "LX-4K"],
+        "qq": ["LX2-1080", "ZX-1080", "LX1-1080", "LX-4K"],
+        "qiyi": ["ZX-1080", "LX1-1080", "LX2-1080"],
+        "mgtv": ["LX2-1080", "ZX-1080", "LX1-1080"],
+        "youku": ["ZX-1080", "LX2-1080", "LX1-1080"]
+      }
+    }
+  ]
+}
