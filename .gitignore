@@ -43,3 +43,8 @@ desktop.ini
 test/_*.cjs
 test/_*.mjs
 test/_*.py
+
+# 打包缓存
+.ecache/
+.ebcache/
+

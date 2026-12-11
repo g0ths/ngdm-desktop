@@ -84,5 +84,6 @@
       "allowToChangeInstallationDirectory": true,
       "perMachine": false
     }
-  }
+  },
+  "author": "g0ths"
 }
